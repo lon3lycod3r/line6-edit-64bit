@@ -1,0 +1,40 @@
+#!/bin/bash
+# Launcher for the 64-bit patched Line 6 Edit 3.06.
+# Finds an installed Java (8 or newer) and runs the app with it.
+
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+JAVAROOT="$DIR/Resources/Java"
+LOG_DIR="$HOME/Library/Logs"
+LOG="$LOG_DIR/Line 6 Edit 64-bit.log"
+mkdir -p "$LOG_DIR"
+
+JAVA=""
+if [ -x /usr/libexec/java_home ]; then
+    JH="$(/usr/libexec/java_home 2>/dev/null)"
+    [ -n "$JH" ] && [ -x "$JH/bin/java" ] && JAVA="$JH/bin/java"
+fi
+if [ -z "$JAVA" ]; then
+    for c in /Library/Java/JavaVirtualMachines/*/Contents/Home/bin/java /opt/homebrew/opt/openjdk*/bin/java /usr/local/opt/openjdk*/bin/java; do
+        [ -x "$c" ] && JAVA="$c" && break
+    done
+fi
+if [ -z "$JAVA" ]; then
+    osascript -e 'display dialog "Line 6 Edit needs Java, which is not installed.\n\nInstall Temurin (free) from adoptium.net, then open Line 6 Edit again." buttons {"Open adoptium.net", "Cancel"} default button 1 with title "Line 6 Edit" with icon caution' \
+        -e 'if button returned of result is "Open adoptium.net" then open location "https://adoptium.net/temurin/releases/?os=mac&package=jdk"' >/dev/null 2>&1
+    exit 1
+fi
+
+{
+    echo "==== $(date)"
+    echo "Java: $JAVA"
+    "$JAVA" -version 2>&1
+} >> "$LOG"
+
+exec "$JAVA" \
+    -Xdock:name="Line 6 Edit" \
+    -Xdock:icon="$DIR/Resources/Line6Edit.icns" \
+    -splash:"$JAVAROOT/line6logo.png" \
+    -Dapple.laf.useScreenMenuBar=true \
+    -Dl6shim.trace=true \
+    -cp "$JAVAROOT/Line6Edit.jar" \
+    line6editapp.L6Line6EditApp "$@" >> "$LOG" 2>&1

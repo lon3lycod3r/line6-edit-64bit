@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Line 6 Edit</string>
+	<key>CFBundleDisplayName</key>
+	<string>Line 6 Edit (64-bit)</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.line6-edit-64bit</string>
+	<key>CFBundleVersion</key>
+	<string>3.06.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>3.06.0</string>
+	<key>CFBundleExecutable</key>
+	<string>launch</string>
+	<key>CFBundleIconFile</key>
+	<string>Line6Edit.icns</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.13</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array><string>l6e</string><string>l6b</string><string>l6c</string></array>
+			<key>CFBundleTypeName</key>
+			<string>Line 6 Edit Tone</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+		</dict>
+	</array>
+</dict>
+</plist>

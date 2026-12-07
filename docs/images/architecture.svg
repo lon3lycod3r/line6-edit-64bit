@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="420" rx="16" fill="#14161a"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b2"/></marker>
+  </defs>
+
+  <text x="225" y="40" text-anchor="middle" fill="#e6e6e6" font-size="20" font-weight="700">Before (2014)</text>
+  <text x="675" y="40" text-anchor="middle" fill="#e6e6e6" font-size="20" font-weight="700">After (this project)</text>
+  <line x1="450" y1="25" x2="450" y2="395" stroke="#2c313a" stroke-width="2"/>
+
+  <!-- BEFORE -->
+  <rect x="75" y="62" width="300" height="56" rx="10" fill="#2a2f38" stroke="#4a5160"/>
+  <text x="225" y="87" text-anchor="middle" fill="#e6e6e6" font-size="15" font-weight="600">Line 6 Edit (Java code)</text>
+  <text x="225" y="106" text-anchor="middle" fill="#9aa4b2" font-size="12">editor, tone locker, POD 2.0 / Flextone II module</text>
+
+  <rect x="75" y="150" width="300" height="56" rx="10" fill="#4a1f24" stroke="#c0392b"/>
+  <text x="225" y="175" text-anchor="middle" fill="#ffb3a7" font-size="15" font-weight="600">L6MIDIJava.jnilib + 2 more</text>
+  <text x="225" y="194" text-anchor="middle" fill="#ff8a7a" font-size="12">i386 / PowerPC only  ✗ won't load on 64-bit macOS</text>
+
+  <rect x="75" y="238" width="300" height="56" rx="10" fill="#4a1f24" stroke="#c0392b"/>
+  <text x="225" y="263" text-anchor="middle" fill="#ffb3a7" font-size="15" font-weight="600">JavaApplicationStub (32-bit)</text>
+  <text x="225" y="282" text-anchor="middle" fill="#ff8a7a" font-size="12">"-d32", Apple Java 1.4–6</text>
+
+  <rect x="75" y="326" width="300" height="50" rx="10" fill="#2a2f38" stroke="#4a5160"/>
+  <text x="225" y="356" text-anchor="middle" fill="#e6e6e6" font-size="15">CoreMIDI → USB-MIDI → Flextone II</text>
+  <line x1="225" y1="118" x2="225" y2="148" stroke="#9aa4b2" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- AFTER -->
+  <rect x="525" y="62" width="300" height="56" rx="10" fill="#2a2f38" stroke="#4a5160"/>
+  <text x="675" y="87" text-anchor="middle" fill="#e6e6e6" font-size="15" font-weight="600">Line 6 Edit (Java code, unchanged)</text>
+  <text x="675" y="106" text-anchor="middle" fill="#9aa4b2" font-size="12">51 native methods re-pointed by the ASM patcher</text>
+
+  <rect x="525" y="150" width="300" height="56" rx="10" fill="#173a2a" stroke="#27ae60"/>
+  <text x="675" y="175" text-anchor="middle" fill="#a8f0c6" font-size="15" font-weight="600">l6shim.Natives (pure Java)</text>
+  <text x="675" y="194" text-anchor="middle" fill="#7fdca6" font-size="12">javax.sound.midi · identity parsing · pacing</text>
+
+  <rect x="525" y="238" width="300" height="56" rx="10" fill="#173a2a" stroke="#27ae60"/>
+  <text x="675" y="263" text-anchor="middle" fill="#a8f0c6" font-size="15" font-weight="600">bash launcher + any Java 8–21+</text>
+  <text x="675" y="282" text-anchor="middle" fill="#7fdca6" font-size="12">Intel or Apple Silicon</text>
+
+  <rect x="525" y="326" width="300" height="50" rx="10" fill="#2a2f38" stroke="#4a5160"/>
+  <text x="675" y="356" text-anchor="middle" fill="#e6e6e6" font-size="15">CoreMIDI → USB-MIDI → Flextone II</text>
+
+  <line x1="675" y1="118" x2="675" y2="148" stroke="#9aa4b2" stroke-width="2" marker-end="url(#a)"/>
+  
+</svg>
